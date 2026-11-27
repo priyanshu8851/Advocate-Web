@@ -1,0 +1,11 @@
+.about-page { align-items: center; }
+.about-page figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 24px;
+}
+.about-page figcaption { margin-top: .45rem; }
+.about-page__copy { max-width: 55ch; }

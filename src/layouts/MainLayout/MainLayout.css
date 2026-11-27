@@ -1,0 +1,2 @@
+.skip-link{position:fixed;top:.5rem;left:.5rem;z-index:20;padding:.6rem 1rem;background:white;color:var(--navy);transform:translateY(-150%)}.skip-link:focus{transform:none}
+.demo-banner{background:#f3eddf;color:#59421e;border-bottom:1px solid #e1d4b6;font-size:.8rem}.demo-banner .container{display:flex;justify-content:center;gap:.15rem .65rem;flex-wrap:wrap;text-align:center;padding-block:.31rem}

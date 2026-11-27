@@ -1,0 +1,14 @@
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{color:var(--navy);background:#fff;font:400 1rem/1.7 var(--body)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(2.65rem,6vw,4.75rem)}
+h2{font-size:clamp(2rem,4.3vw,3rem)}
+h3{font-size:clamp(1.45rem,2.4vw,1.8rem)}
+p{color:var(--body-color);margin:.6rem 0 1rem}
+:focus-visible{outline:2px solid #946720;outline-offset:3px}
+.dark :focus-visible{outline-color:#e8c67d}
+main:focus{outline:none}
+:is(input:not([type=checkbox]),select,textarea){width:100%;min-height:46px;border:1px solid #bdb8ac;border-radius:4px;background-color:white;padding:.55rem .75rem;color:var(--navy)}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%23101f35' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .65rem center/1rem;padding-right:2rem}
+[aria-invalid=true]{border-color:#9b2c2c!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}

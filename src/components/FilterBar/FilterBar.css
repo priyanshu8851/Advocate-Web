@@ -1,0 +1,1 @@
+.filter-bar{display:flex;gap:.75rem;flex:2 1 auto;flex-wrap:wrap}.filter-bar__field{display:grid;gap:.25rem;font-size:.875rem;font-weight:650;flex:1;min-width:145px}.filter-bar select{max-width:100%}

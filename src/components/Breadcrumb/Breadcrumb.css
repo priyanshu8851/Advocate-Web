@@ -1,0 +1,1 @@
+.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.25rem .45rem;padding:0;margin:0;list-style:none;font-size:.85rem;color:#dce4ef}.breadcrumb li{display:flex;align-items:center;gap:.35rem}.breadcrumb svg{color:#d4b878}.breadcrumb a:hover{text-decoration:underline}

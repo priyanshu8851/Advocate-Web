@@ -1,0 +1,12 @@
+.reading-guide {
+  background: linear-gradient(180deg, #fff 10%, #f7f5f0);
+}
+
+.reading-guide__item {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-top: 3px solid var(--gold);
+  border-radius: 16px;
+}
+
+.reading-guide__item h3 { margin: 0; }
+.reading-guide__item p { margin-bottom: 0; }

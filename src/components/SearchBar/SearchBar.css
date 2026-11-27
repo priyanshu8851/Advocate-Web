@@ -1,0 +1,1 @@
+.search-bar{display:grid;gap:.25rem;flex:1 1 220px;font-size:.875rem;font-weight:650}.search-bar__field{position:relative}.search-bar__field svg{position:absolute;top:14px;left:12px;color:#70582f;pointer-events:none}.search-bar input{padding-left:2.45rem}

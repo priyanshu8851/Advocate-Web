@@ -1,0 +1,13 @@
+:root{
+  --navy:#101f35;
+  --navy-dark:#091525;
+  --gold:#b89b5e;
+  --paper:#f7f5f0;
+  --border:#e5e1d8;
+  --body-color:#4b5563;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --body:Inter,system-ui,sans-serif;
+  --section-space:clamp(3rem,7vw,6.25rem);
+  --gutter:clamp(1rem,4vw,3.5rem);
+  --gap:24px;
+}
