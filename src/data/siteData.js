@@ -73,20 +73,17 @@ export const form = {
     "Consent checkbox validation"
   ],
   "features": [
-    "Loading state",
+    "Open a prefilled email addressed to the firm",
     "Prevent duplicate submission",
     "Accessible form labels",
     "Success and error notifications",
     "Responsive input layout"
   ],
-  "demo_submission": {
-    "method": "Simulated asynchronous API request",
-    "delay_ms": 1000,
+  "submission": {
+    "method": "mailto link with a prefilled subject and message",
     "store_personal_data": false,
-    "send_real_email": false,
-    "success_message": "No message was sent. The firm’s contact details will be published here.",
-    "clear_form_after_success": true
+    "requires_email_app": true,
+    "clear_form_after_open": true
   },
-  "future_integration": "Create a separate enquiryService.js file so that a secure Node.js, PHP, Laravel or other backend can be integrated later.",
   "privacy_notice": "Do not submit confidential case details, personal documents or sensitive legal information through this form."
 }

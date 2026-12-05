@@ -4,6 +4,7 @@ import {Link} from 'react-router-dom'
 import {useForm} from 'react-hook-form'
 import toast from 'react-hot-toast'
 import {form} from '../../data/siteData'
+import {advocate} from '../../data/advocateData'
 import {submitEnquiry} from '../../services/enquiryService'
 import {validPhone} from '../../utils/validators'
 import Button from '../Button/Button'
@@ -11,15 +12,15 @@ export default function EnquiryForm() {
   const prefix = useId()
   const submitting = useRef(false)
   const {register, handleSubmit, reset, formState:{errors,isSubmitting}} = useForm()
-  async function submit() {
+  function submit(values) {
     if (submitting.current) return
     submitting.current = true
     try {
-      await submitEnquiry()
+      submitEnquiry(values, advocate.email)
+      toast.success('Your email app is opening with the enquiry addressed to the firm.')
       reset()
-      toast.success(form.demo_submission.success_message)
     } catch {
-      toast.error('The simulation could not be completed. Please try again.')
+      toast.error('Could not open your email app. Please email the firm directly.')
     } finally {submitting.current = false}
   }
   return <form className="enquiry-form" noValidate onSubmit={handleSubmit(submit)}>

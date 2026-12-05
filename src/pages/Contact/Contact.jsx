@@ -1,5 +1,5 @@
 import './Contact.css'
-import {MapPin, Phone} from 'lucide-react'
+import {Mail, MapPin, Phone} from 'lucide-react'
 import {advocate,office} from '../../data/advocateData'
 import {form} from '../../data/siteData'
 import ReadingGuide from '../../components/ReadingGuide/ReadingGuide'
@@ -18,6 +18,7 @@ export default function Contact() {
     <section className="section paper"><div className="container contact-layout">
       <div className="contact-layout__info"><h2>Enquiries</h2><dl>
         <div><dt><Phone size={18}/> Telephone / WhatsApp</dt><dd><a href={`tel:${advocate.international_contact_number}`}>+91 {advocate.contact_number}</a></dd></div>
+        <div><dt><Mail size={18}/> Email</dt><dd><a href={`mailto:${advocate.email}`}>{advocate.email}</a></dd></div>
         <div><dt><MapPin size={18}/> Location</dt><dd>{office.address}</dd></div>
         <div><dt>Practice</dt><dd>{advocate.firm_name}<br/>Advocate Deepak Bhardwaj</dd></div>
       </dl>
