@@ -40,11 +40,14 @@ test('enquiry form sends directly through the server email function',async()=>{
   let sent
   globalThis.fetch=async(_url,options)=>{sent=JSON.parse(options.body);return new Response('{}',{status:200})}
   try {
-    const result=await handler({httpMethod:'POST',body:JSON.stringify({fullName:'Test Client',email:'client@example.com',phone:'9810376864',practiceArea:'Criminal Law',subject:'Consultation',message:'Please contact me.',consent:true})})
+    const result=await handler({httpMethod:'POST',body:JSON.stringify({fullName:'<script>alert(1)</script>',email:'client@example.com',phone:'9810376864',practiceArea:'Criminal Law',subject:'Consultation',message:'Please contact me.',consent:true})})
     assert.equal(result.statusCode,200)
     assert.equal(sent.to[0],'Deepakbhardwaj0931@gmail.com')
     assert.equal(sent.reply_to,'client@example.com')
     assert.match(sent.text,/Please contact me\./)
+    assert.match(sent.html,/New website enquiry/)
+    assert.match(sent.html,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
+    assert.doesNotMatch(sent.html,/<script>alert\(1\)<\/script>/)
   } finally {
     if(previousKey===undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY=previousKey
     if(previousFrom===undefined) delete process.env.CONTACT_FROM_EMAIL; else process.env.CONTACT_FROM_EMAIL=previousFrom
