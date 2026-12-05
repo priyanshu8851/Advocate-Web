@@ -1,7 +1,7 @@
 import {disclaimer, form} from './siteData'
 export const policies = {
   privacy: {title: 'Privacy Policy', sections: [
-    ['Enquiry form', 'The current form validates information in the browser only. It does not transmit or store submissions. ' + form.privacy_notice],
+    ['Enquiry form', 'When you submit an enquiry, the website sends the details you provide to the firm at Deepakbhardwaj0931@gmail.com using Resend as its email delivery provider. The website does not keep a copy of the submission. ' + form.privacy_notice],
     ['Browser storage and external requests', 'Session storage records acknowledgement of the disclaimer. The site does not set analytics cookies. Hosting providers may process technical request logs.'],
     ['Contact', 'The contact page identifies the firm location and provides the enquiry form.'],
   ]},

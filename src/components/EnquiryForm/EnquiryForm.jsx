@@ -4,7 +4,6 @@ import {Link} from 'react-router-dom'
 import {useForm} from 'react-hook-form'
 import toast from 'react-hot-toast'
 import {form} from '../../data/siteData'
-import {advocate} from '../../data/advocateData'
 import {submitEnquiry} from '../../services/enquiryService'
 import {validPhone} from '../../utils/validators'
 import Button from '../Button/Button'
@@ -12,19 +11,20 @@ export default function EnquiryForm() {
   const prefix = useId()
   const submitting = useRef(false)
   const {register, handleSubmit, reset, formState:{errors,isSubmitting}} = useForm()
-  function submit(values) {
+  async function submit(values) {
     if (submitting.current) return
     submitting.current = true
     try {
-      submitEnquiry(values, advocate.email)
-      toast.success('Your email app is opening with the enquiry addressed to the firm.')
+      await submitEnquiry(values)
+      toast.success('Your enquiry has been sent to the firm.')
       reset()
-    } catch {
-      toast.error('Could not open your email app. Please email the firm directly.')
+    } catch (error) {
+      toast.error(error.message || 'Could not send your enquiry. Please try again.')
     } finally {submitting.current = false}
   }
   return <form className="enquiry-form" noValidate onSubmit={handleSubmit(submit)}>
     <h2>General Enquiry</h2><p className="enquiry-form__notice">{form.privacy_notice}</p>
+    <div className="enquiry-form__honeypot" aria-hidden="true"><label htmlFor={`${prefix}-website`}>Leave this field empty</label><input id={`${prefix}-website`} tabIndex={-1} autoComplete="off" {...register('website')}/></div>
     <div className="enquiry-form__fields">
       {form.fields.map(field => {
         const id = `${prefix}-${field.name}`

@@ -1,15 +1,10 @@
-export function submitEnquiry(values, recipient) {
-  const subject = `Website enquiry: ${values.subject || values.practiceArea || 'General enquiry'}`
-  const body = [
-    `Name: ${values.fullName || ''}`,
-    `Email: ${values.email || ''}`,
-    `Phone: ${values.phone || ''}`,
-    `Area of enquiry: ${values.practiceArea || ''}`,
-    `Subject: ${values.subject || ''}`,
-    '',
-    'Message:',
-    values.message || '',
-  ].join('\n')
-  const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  window.location.href = mailto
+export async function submitEnquiry(values) {
+  const response = await fetch('/.netlify/functions/send-enquiry', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(values),
+  })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(result.error || 'Unable to send your enquiry right now.')
+  return result
 }

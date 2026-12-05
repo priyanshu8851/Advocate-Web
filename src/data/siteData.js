@@ -73,17 +73,17 @@ export const form = {
     "Consent checkbox validation"
   ],
   "features": [
-    "Open a prefilled email addressed to the firm",
+    "Send the enquiry to the firm through a secure server-side email provider",
     "Prevent duplicate submission",
     "Accessible form labels",
     "Success and error notifications",
     "Responsive input layout"
   ],
   "submission": {
-    "method": "mailto link with a prefilled subject and message",
+    "method": "Netlify serverless function sends email through Resend",
     "store_personal_data": false,
-    "requires_email_app": true,
-    "clear_form_after_open": true
+    "requires_server_email_configuration": true,
+    "clear_form_after_success": true
   },
   "privacy_notice": "Do not submit confidential case details, personal documents or sensitive legal information through this form."
 }

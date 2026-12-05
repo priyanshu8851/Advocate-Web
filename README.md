@@ -1,6 +1,6 @@
 # Deepak Bhardwaj | Advocate
 
-A React and Vite demonstration of an advocate and chambers website. It includes a public-facing information architecture, fictional professional profiles and matters, educational articles, and a browser-only enquiry simulation.
+A React and Vite advocate and chambers website. It includes a public-facing information architecture, professional profiles, educational articles and a server-side enquiry email function.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ The development server prints the local preview URL. Run `npm run build` to crea
 
 - Home, About, Practice Areas, Legal Experience, Legal Insights, FAQs, Contact, three policy pages, and a branded 404.
 - Eight practice areas, nine fictional matters, and six articles have detail URLs. The matter directory filters by practice area, court and year. Insights supports search, categories and pagination. FAQs supports search and categories.
-- Contact includes telephone and demo email links, office details and a map placeholder. The enquiry form validates input and simulates a one-second request. Enquiry data stays in browser memory during form use. The service sends and persists nothing.
+- Contact includes telephone and email links, office details and a map placeholder. The enquiry form validates input and sends it directly through a Netlify Function and Resend. The site does not store enquiry content.
 - The first-visit legal notice uses a native dialog. Acceptance lasts for the current tab session. Declining keeps the content inaccessible behind the notice.
 - React Router handles routes. Framer Motion drives lightweight transitions, Lucide supplies icons, React Hook Form validates enquiries, React Hot Toast delivers feedback, and Swiper presents the home-page article preview.
 
@@ -33,7 +33,7 @@ The development server prints the local preview URL. Run `npm run build` to crea
 | `src/styles/` | Color, spacing and type tokens, reset, shared styles and responsive utilities |
 | `src/routes/AppRoutes.jsx` | Lazy-loaded page entries |
 | `src/config/siteConfig.js` | Demo mode and canonical URL configuration |
-| `src/services/enquiryService.js` | Integration point for a future backend |
+| `src/services/enquiryService.js` | Sends enquiries to the Netlify email function |
 | `src/assets/images/` | Optimized local WebP images. All portraits and editorial photographs were generated for the demo. |
 
 Update `advocateData.js` to change the chambers’ contact details. Replace demo portraits with approved images and update their captions and alternative text. Keep slugs unique within each content collection. If a published slug changes, add a redirect from the original URL.
@@ -43,10 +43,11 @@ Update `advocateData.js` to change the chambers’ contact details. Replace demo
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SITE_URL` | Canonical site origin, used for canonical URLs, social metadata and sitemap generation |
-| `VITE_DEMO_MODE` | Defaults to `true`. Set to `false` to hide fictional credentials, profiles, statistics, matter pages and outcomes, demo office details, and the simulated enquiry form. |
-| `VITE_API_BASE_URL` | Reserved for a future backend. The current simulation has no network dependency. |
+| `VITE_DEMO_MODE` | Demo content setting. |
+| `RESEND_API_KEY` | Server-only Resend API key used by the Netlify Function. Set in Netlify site environment variables. |
+| `CONTACT_FROM_EMAIL` | Sender address verified with Resend, for example `Website enquiries <website@your-domain.com>`. Set in Netlify site environment variables. |
 
-Vite bundles `VITE_` values into client-side code. Store any future credentials on the server.
+Vite bundles `VITE_` values into client-side code. Keep `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side Netlify variables; never add secrets with the `VITE_` prefix. Direct delivery requires a Resend account, a verified sender domain and those two variables configured in Netlify.
 
 ## Netlify
 

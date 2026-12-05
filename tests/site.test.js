@@ -21,7 +21,35 @@ test('team and firm contact details are present',()=>{
   assert.deepEqual(team.map(member=>member.name),['Deepak Bhardwaj','Shakil Sheikh','Shakeel Abbas','Ayush Singh'])
   assert.equal(advocate.contact_number,'9810376864')
   assert.equal(advocate.international_contact_number,'+919810376864')
+  assert.equal(advocate.email,'Deepakbhardwaj0931@gmail.com')
   assert.equal(courts.length,3)
+})
+
+test('enquiry form sends directly through the server email function',async()=>{
+  const form=await source('src/components/EnquiryForm/EnquiryForm.jsx')
+  const service=await source('src/services/enquiryService.js')
+  assert.match(form,/await submitEnquiry\(values\)/)
+  assert.match(service,/\.netlify\/functions\/send-enquiry/)
+
+  const {handler}=await import('../netlify/functions/send-enquiry.mjs')
+  const previousKey=process.env.RESEND_API_KEY
+  const previousFrom=process.env.CONTACT_FROM_EMAIL
+  const previousFetch=globalThis.fetch
+  process.env.RESEND_API_KEY='test-key'
+  process.env.CONTACT_FROM_EMAIL='Website <web@test.example>'
+  let sent
+  globalThis.fetch=async(_url,options)=>{sent=JSON.parse(options.body);return new Response('{}',{status:200})}
+  try {
+    const result=await handler({httpMethod:'POST',body:JSON.stringify({fullName:'Test Client',email:'client@example.com',phone:'9810376864',practiceArea:'Criminal Law',subject:'Consultation',message:'Please contact me.',consent:true})})
+    assert.equal(result.statusCode,200)
+    assert.equal(sent.to[0],'Deepakbhardwaj0931@gmail.com')
+    assert.equal(sent.reply_to,'client@example.com')
+    assert.match(sent.text,/Please contact me\./)
+  } finally {
+    if(previousKey===undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY=previousKey
+    if(previousFrom===undefined) delete process.env.CONTACT_FROM_EMAIL; else process.env.CONTACT_FROM_EMAIL=previousFrom
+    globalThis.fetch=previousFetch
+  }
 })
 
 test('practice topics open a detail dialog and link to full overview pages',async()=>{
