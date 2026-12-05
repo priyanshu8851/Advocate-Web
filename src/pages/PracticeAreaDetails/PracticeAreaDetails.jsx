@@ -19,8 +19,10 @@ export default function PracticeAreaDetails() {
   return <><SEO title={area.name} description={area.summary}/><PageBanner crumbs={crumbs} title={area.name} description={area.summary}/>
     <section className="section practice-detail"><div className="container">
       <img className="detail-cover" src="/Assets/court.jpeg" alt="Advocate Deepak Bhardwaj in court attire" width="786" height="982"/>
-      <div className="prose"><h2>Scope of legal practice</h2><p>{area.summary}</p><h2>Common legal matters</h2><ul>{area.matters.map(item => <li key={item}>{item}</li>)}</ul>
-        <h2>General legal procedures</h2><p>{area.procedure} Individual proceedings depend on the facts and the forum.</p>
+      <div className="prose"><h2>What this area covers</h2><p>{area.overview}</p><h2>Our legal services</h2><p>{area.serviceIntro}</p><ul>{area.services.map(item => <li key={item}>{item}</li>)}</ul>
+        {area.sections.map(section=><section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
+        <h2>Our approach</h2><ul>{area.approach.map(item=><li key={item}>{item}</li>)}</ul>
+        <h2>Starting a review</h2><p>{area.procedure} Individual proceedings depend on the facts and the forum.</p>
         <h2>Frequently Asked Questions</h2><FAQSection items={questions}/></div>
       <div className="related-section"><h2>Related practice areas</h2><div className="grid-3">{practiceAreas.filter(item => item !== area).slice(0,3).map(item => <PracticeAreaCard key={item.slug} area={item}/>)}</div></div>
     </div></section><ContactBanner/>

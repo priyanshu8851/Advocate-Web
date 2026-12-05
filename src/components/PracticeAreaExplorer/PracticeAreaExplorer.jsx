@@ -28,11 +28,14 @@ export default function PracticeAreaExplorer({areas=practiceAreas,heading='Focus
       </motion.button>})}</motion.div>
     </div>
     <dialog className="service-dialog" ref={dialog} aria-labelledby="service-dialog-title" onCancel={event=>{event.preventDefault();close()}} onClose={close} onClick={event=>{if(event.target===dialog.current)close()}}>
-      {selected&&<article className="service-dialog__panel"><div className="service-dialog__image"><img src={`/Assets/${encodeURIComponent(selected.image)}`} alt={`${selected.name} practice at Bhardwaj & Associates`}/><span>Bhardwaj & Associates <i>·</i> Delhi</span></div>
-        <div className="service-dialog__body"><button className="service-dialog__close" type="button" onClick={()=>dialog.current.close()} aria-label="Close service details"><X size={20}/></button>
-          <p className="eyebrow">Practice area</p><h2 id="service-dialog-title">{selected.name}</h2><p className="service-dialog__summary">{selected.summary}</p>
-          <h3>How we can assist</h3><p>{selected.procedure}</p>
-          <h3>Common matters</h3><ul>{selected.matters.map(item=><li key={item}>{item}</li>)}</ul>
+      {selected&&<article className="service-dialog__panel"><button className="service-dialog__close" type="button" onClick={()=>dialog.current.close()} aria-label="Close service details"><X size={20}/></button><div className="service-dialog__image"><img src={`/Assets/${encodeURIComponent(selected.image)}`} alt={`${selected.name} practice at Bhardwaj & Associates`}/><span>Bhardwaj & Associates <i>·</i> Delhi</span></div>
+        <div className="service-dialog__body">
+          <p className="eyebrow">Practice area</p><h2 id="service-dialog-title">{selected.name}</h2><p className="service-dialog__summary">{selected.overview}</p>
+          <h3>How we can assist</h3><p>{selected.serviceIntro}</p>
+          <ul>{selected.services.map(item=><li key={item}>{item}</li>)}</ul>
+          {selected.sections.map(section=><section className="service-dialog__detail" key={section.title}><h3>{section.title}</h3><p>{section.text}</p></section>)}
+          <h3>Our approach</h3><ul>{selected.approach.map(item=><li key={item}>{item}</li>)}</ul>
+          <h3>Starting a review</h3><p>{selected.procedure}</p>
           <Link className="button button--dark" to={`/practice-areas/${selected.slug}`} onClick={()=>dialog.current.close()}>Read the full overview <ArrowUpRight size={17}/></Link>
         </div>
       </article>}

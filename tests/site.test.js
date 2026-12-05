@@ -12,6 +12,7 @@ test('practice areas have complete unique detail destinations',()=>{
   assert.equal(new Set(practiceAreas.map(area=>area.slug)).size,practiceAreas.length)
   for(const area of practiceAreas){
     assert.ok(area.name && area.summary && area.procedure)
+    assert.ok(area.overview && area.serviceIntro && area.services.length>0 && area.approach.length>0)
     assert.ok(area.matters.length>0)
     assert.match(area.slug,/^[a-z0-9-]+$/)
   }

@@ -13,7 +13,7 @@ export default function HeroSection() {
         <p className="home-hero__overline">Litigation, with purpose.</p>
         <h1 id="home-title">Prepared for<br/><em>the moments</em><br/>that matter.</h1>
         <p className="home-hero__role">Advocate Deepak Bhardwaj</p>
-        <p className="home-hero__description">Clear legal guidance and careful representation in criminal law and related proceedings across Delhi and the courts of India.</p>
+        <p className="home-hero__description">Clear legal guidance and careful representation in criminal law and related proceedings before the Supreme Court of India, Delhi High Court and District Courts across Delhi and NCR.</p>
         <div className="home-hero__actions">
           <Button to="/practice-areas">Explore our services <ArrowUpRight size={17}/></Button>
           <Button to="/about" variant="outline">About the firm</Button>

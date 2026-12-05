@@ -11,12 +11,12 @@ import SEO from '../../components/SEO/SEO'
 
 export default function About() {
   return <>
-    <SEO title="About Bhardwaj & Associates" description="Meet Advocate Deepak Bhardwaj and learn about the litigation practice of Bhardwaj & Associates in Delhi."/>
-    <PageBanner title="A Litigation Practice Grounded in Preparation" description="Bhardwaj & Associates · Advocates & Solicitors"/>
+    <SEO title="About Bhardwaj & Associates" description="Learn about Bhardwaj & Associates, a Delhi firm led by Advocate Deepak Bhardwaj with a primary focus on criminal law and related court proceedings."/>
+    <PageBanner title="A Delhi Litigation Firm with a Criminal Law Focus" description="Bhardwaj & Associates · Advocates & Solicitors"/>
     <section className="section about-story dark"><div className="container about-page split">
       <Reveal><figure className="about-page__portrait"><img src="/Assets/supremecourt.jpeg" alt="Advocate Deepak Bhardwaj in court attire" width="737" height="1310"/><figcaption className="metadata">Advocate Deepak Bhardwaj</figcaption></figure></Reveal>
       <Reveal delay={.12}><div className="about-page__copy"><p className="eyebrow">The firm</p><h2>{advocate.firm_name}</h2><p className="metadata">Advocates & Solicitors · Delhi, India</p>
-        <p>{advocate.professional_description}</p><p>The firm works with clients through each stage of a matter, from understanding the immediate concern and reviewing available documents to preparing proceedings and appearing before the appropriate court.</p>
+        <p>{advocate.professional_description}</p><p>The firm begins by understanding the client’s concerns and reviewing the available facts and records. Clear advice and representation are then shaped around the needs and procedural stage of each matter.</p>
         <Button to="/practice-areas" variant="primary">Explore practice areas <ArrowUpRight size={17}/></Button>
       </div></Reveal>
     </div></section>

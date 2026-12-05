@@ -1,8 +1,8 @@
 export const values = [
-  ['Professional Integrity', 'Present the record accurately and be candid about uncertainties.'],
-  ['Confidentiality', 'Treat sensitive information with care throughout a matter.'],
-  ['Legal Research', 'Ground each position in the materials and authorities that apply.'],
-  ['Clear Communication', 'Explain the process and the decisions it requires in plain language.'],
-  ['Ethical Representation', 'Approach advocacy with diligence and respect for professional duties.'],
-  ['Attention to Detail', 'Organize documents, deadlines and instructions with care.'],
+  ['Dedicated Representation', 'Give each matter focused attention from its initial review through the relevant proceedings.'],
+  ['Client-Focused Approach', 'Understand the client’s concerns and tailor guidance to the needs and stage of the case.'],
+  ['Confidentiality and Professionalism', 'Handle sensitive matters with discretion, care and respect for professional duties.'],
+  ['Clear Legal Guidance', 'Explain relevant processes, options and next steps in plain language.'],
+  ['Careful Case Preparation', 'Review facts, documents and procedural issues closely before taking legal steps.'],
+  ['Court Representation', 'Represent clients before the appropriate courts based on the case and applicable law.'],
 ]

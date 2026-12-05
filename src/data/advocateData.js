@@ -6,9 +6,9 @@ export const advocate = {
   contact_number: '9810376864',
   international_contact_number: '+919810376864',
   email: 'Deepakbhardwaj0931@gmail.com',
-  professional_description: 'Bhardwaj & Associates is a Delhi-based litigation practice led by Advocate Deepak Bhardwaj. The firm focuses on criminal law and also handles matrimonial and family disputes, civil litigation, bail matters, writ petitions, special leave petitions and related proceedings. Each matter begins with a careful review of its facts, records and procedural stage.',
-  tagline: 'Clear advice. Careful preparation. Committed representation.',
-  secondary_tagline: 'A Delhi litigation practice led by Advocate Deepak Bhardwaj.',
+  professional_description: 'Bhardwaj & Associates is a Delhi-based law firm led by Advocate Deepak Bhardwaj, with a primary focus on criminal law. The firm also handles matrimonial and family disputes, civil litigation, bail matters, writ petitions, special leave petitions and related proceedings. Each matter begins with an effort to understand the client’s concerns, review the available facts and records, and provide clear guidance and representation suited to the case.',
+  tagline: 'Clear guidance. Careful preparation. Dedicated representation.',
+  secondary_tagline: 'A Delhi-based litigation firm led by Advocate Deepak Bhardwaj.',
 }
 
 export const qualifications = []
