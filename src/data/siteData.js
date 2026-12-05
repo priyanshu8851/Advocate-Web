@@ -1,26 +1,10 @@
 export const site = {
-  "name": "Deepak Bhardwaj",
-  "type": "Individual Advocate Portfolio",
+  "name": "Bhardwaj & Associates",
+  "type": "Litigation practice website",
   "version": "1.0.0",
-  "objective": "Build a premium, elegant, trustworthy and modern advocate portfolio website from scratch that presents professional experience, legal expertise, representative legal work, qualifications, legal knowledge and contact information in a clean and systematic manner.",
+  "objective": "Present the firm, verified practice areas, court representation and ways to make an enquiry.",
   "development_mode": "Build the complete working website, not just a prototype, plan or design explanation.",
-  "data_mode": "Use centralized demo data for now, which can be easily replaced with real verified information in the future."
-}
-export const footer = {
-  "copyright": "Copyright © {currentYear} Deepak Bhardwaj. All rights reserved.",
-  "policy_links": [
-    "Privacy Policy",
-    "Terms and Conditions",
-    "Legal Disclaimer"
-  ],
-  "developer_credit": {
-    "text": "Created by Priyanshu",
-    "url": "https://priyanshukashyap.netlify.app",
-    "target": "_blank",
-    "rel": "noopener noreferrer",
-    "style": "Elegant gold text with subtle underline on hover",
-    "position": "Footer bottom bar"
-  }
+  "data_mode": "Use the information supplied in the firm website brief."
 }
 export const disclaimer = {
   "enabled": true,
@@ -57,17 +41,7 @@ export const form = {
       "label": "Area of Enquiry",
       "type": "select",
       "required": true,
-      "options": [
-        "Civil Law",
-        "Criminal Law",
-        "Corporate Law",
-        "Family Law",
-        "Property Law",
-        "Constitutional Law",
-        "Consumer Law",
-        "Arbitration",
-        "General Enquiry"
-      ]
+      "options": ["Criminal Law", "Bail & Anticipatory Bail", "Civil Litigation", "Family & Matrimonial Disputes", "NDPS Matters", "POCSO & Sexual Offences", "Consumer & Labour Law", "Cyber Crime Matters", "General Enquiry"]
     },
     {
       "name": "subject",
@@ -110,77 +84,9 @@ export const form = {
     "delay_ms": 1000,
     "store_personal_data": false,
     "send_real_email": false,
-    "success_message": "Demo enquiry submitted successfully. No message has been sent.",
+    "success_message": "No message was sent. The firm’s contact details will be published here.",
     "clear_form_after_success": true
   },
   "future_integration": "Create a separate enquiryService.js file so that a secure Node.js, PHP, Laravel or other backend can be integrated later.",
   "privacy_notice": "Do not submit confidential case details, personal documents or sensitive legal information through this form."
 }
-export const homeSections = [
-  {
-    "component": "HeroSection",
-    "layout": "Two-column premium editorial hero",
-    "content": {
-      "eyebrow": "DEEPAK BHARDWAJ",
-      "heading": "Justice. Integrity. Excellence.",
-      "description": "Legal knowledge, professional integrity and dedicated representation.",
-      "advocate_name": "Deepak Bhardwaj",
-      "designation": "High Court Advocate",
-      "primary_button": "Explore Practice Areas",
-      "secondary_button": "About the Advocate",
-      "image": "Professional demo portrait of a senior Indian advocate wearing formal legal attire"
-    },
-    "design": "Elegant navy background, subtle gold decorative elements, large serif typography and professional portrait."
-  },
-  {
-    "component": "ProfessionalOverview",
-    "description": "A minimal overview of professional background, experience and core legal practice. Any numerical statistics must be clearly identified as fictional demo figures."
-  },
-  {
-    "component": "AboutPreview",
-    "heading": "A Legal Practice Built on Integrity",
-    "layout": "Professional advocate image on the left and concise biography on the right",
-    "button": "Learn More"
-  },
-  {
-    "component": "PracticeAreasPreview",
-    "heading": "Areas of Legal Practice",
-    "layout": "Responsive three-column icon card grid",
-    "show_items": 6,
-    "button": "View All Practice Areas"
-  },
-  {
-    "component": "ProfessionalJourney",
-    "heading": "Professional Journey",
-    "layout": "Minimal horizontal or vertical timeline showing education, enrolment and professional milestones"
-  },
-  {
-    "component": "LegalApproach",
-    "heading": "Our Approach to Legal Practice",
-    "items": [
-      "Professional Integrity",
-      "Confidentiality",
-      "Legal Research",
-      "Clear Communication",
-      "Ethical Representation",
-      "Attention to Detail"
-    ]
-  },
-  {
-    "component": "LegalInsightsPreview",
-    "heading": "Legal Knowledge & Insights",
-    "layout": "Three editorial article cards",
-    "button": "Explore Legal Insights"
-  },
-  {
-    "component": "FAQSection",
-    "heading": "Frequently Asked Questions",
-    "layout": "Accessible expandable accordion"
-  },
-  {
-    "component": "ContactBanner",
-    "heading": "Contact Deepak Bhardwaj",
-    "description": "Find professional contact information and office details.",
-    "button": "Contact Information"
-  }
-]

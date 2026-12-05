@@ -1,34 +1,31 @@
 import './HeroSection.css'
+import {ArrowDownRight, ArrowUpRight, MapPin} from 'lucide-react'
 import {motion, useReducedMotion} from 'framer-motion'
-import {ArrowUpRight, Landmark, MapPin} from 'lucide-react'
 import {advocate} from '../../data/advocateData'
-import {imageUrl} from '../../data/imagesData'
 import Button from '../Button/Button'
 
 export default function HeroSection() {
   const reduceMotion = useReducedMotion()
-
-  return <section className="home-hero dark" aria-labelledby="home-title">
-    <div className="container home-hero__grid">
-      <motion.div className="home-hero__copy"
-        initial={reduceMotion ? false : {opacity: 0, y: 12}}
-        animate={{opacity: 1, y: 0}} transition={{duration: .45}}>
-        <p className="eyebrow home-hero__eyebrow"><MapPin size={16} aria-hidden="true"/>{advocate.location}</p>
-        <h1 id="home-title">{advocate.advocate_name}</h1>
-        <p className="home-hero__role">Independent Advocate</p>
-        <p className="home-hero__description">Legal research, case preparation and representation, backed by {advocate.experience_years} years in practice and work on numerous High Court matters.</p>
+  return <section className="home-hero" aria-labelledby="home-title">
+    <div className="home-hero__frame">
+      <motion.div className="home-hero__copy" initial={reduceMotion ? false : {opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
+        <p className="eyebrow home-hero__eyebrow"><MapPin size={15}/>{advocate.firm_name} <span>·</span> {advocate.location}</p>
+        <p className="home-hero__overline">Litigation, with purpose.</p>
+        <h1 id="home-title">Prepared for<br/><em>the moments</em><br/>that matter.</h1>
+        <p className="home-hero__role">Advocate Deepak Bhardwaj</p>
+        <p className="home-hero__description">Clear legal guidance and careful representation in criminal law and related proceedings across Delhi and the courts of India.</p>
         <div className="home-hero__actions">
-          <Button to="/practice-areas">Explore Practice Areas <ArrowUpRight size={17} aria-hidden="true"/></Button>
-          <Button to="/contact" variant="outline">Contact</Button>
+          <Button to="/practice-areas">Explore our services <ArrowUpRight size={17}/></Button>
+          <Button to="/about" variant="outline">About the firm</Button>
         </div>
       </motion.div>
-      <figure className="home-hero__visual">
-        <img src={imageUrl('court')} alt="" width="960" height="1200" fetchPriority="high"/>
-        <figcaption>
-          <Landmark size={24} aria-hidden="true"/>
-          <span><strong>High Court matters</strong><small>Litigation and case preparation</small></span>
-        </figcaption>
-      </figure>
+      <motion.div className="home-hero__visual" initial={reduceMotion?false:{opacity:0,scale:.985}} animate={{opacity:1,scale:1}} transition={{duration:.7,delay:.12,ease:[.22,.75,.25,1]}}>
+        <img className="home-hero__portrait" src="/Assets/supremecourt.jpeg" alt="Advocate Deepak Bhardwaj outside the Supreme Court of India" width="737" height="1310" fetchPriority="high"/>
+        <div className="home-hero__image-shade"/>
+        <figure className="home-hero__inset"><img src="/Assets/bombaycourt-optimized.jpg" alt="Advocate Deepak Bhardwaj at the Bombay High Court" width="1400" height="1866"/><figcaption>At the Bombay High Court</figcaption></figure>
+        <div className="home-hero__caption"><span>01 / 03</span><span>Delhi · Supreme Court · High Court</span></div>
+      </motion.div>
+      <a className="home-hero__scroll" href="#practice"><span>Explore the firm</span><ArrowDownRight size={17}/></a>
     </div>
   </section>
 }

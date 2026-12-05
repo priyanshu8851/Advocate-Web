@@ -1,57 +1,10 @@
-export const practiceBase = [
-  {
-    "name": "Civil Litigation",
-    "slug": "civil-litigation",
-    "icon": "Scale"
-  },
-  {
-    "name": "Criminal Law",
-    "slug": "criminal-law",
-    "icon": "Shield"
-  },
-  {
-    "name": "Constitutional Law",
-    "slug": "constitutional-law",
-    "icon": "Landmark"
-  },
-  {
-    "name": "Corporate and Commercial Law",
-    "slug": "corporate-law",
-    "icon": "Building2"
-  },
-  {
-    "name": "Family and Matrimonial Law",
-    "slug": "family-law",
-    "icon": "Users"
-  },
-  {
-    "name": "Property and Real Estate Law",
-    "slug": "property-law",
-    "icon": "House"
-  },
-  {
-    "name": "Consumer Protection Law",
-    "slug": "consumer-law",
-    "icon": "ShieldCheck"
-  },
-  {
-    "name": "Arbitration and Dispute Resolution",
-    "slug": "arbitration",
-    "icon": "Handshake"
-  }
+export const practiceAreas = [
+  {name:'Criminal Law',slug:'criminal-law',icon:'Shield',image:'courtuniform.jpeg',summary:'Representation from complaint and investigation through bail, trial, appeal and revision.',matters:['Criminal complaints and FIR registration','Police investigation matters','Criminal trials','Appeals and revisions','FIR and proceedings quashing, where maintainable'],procedure:'The stage of the case, available record and immediate procedural concerns guide the first review.'},
+  {name:'Bail & Anticipatory Bail',slug:'bail',icon:'Scale',image:'supremecourt.jpeg',summary:'Preparation and representation in regular and anticipatory bail applications.',matters:['Regular bail','Anticipatory bail','Bail hearings across appropriate courts'],procedure:'The application is shaped by the facts, case papers, procedural posture and applicable legal requirements.'},
+  {name:'Civil Litigation',slug:'civil-litigation',icon:'Landmark',image:'bombaycourt-optimized.jpg',summary:'Court representation in property, contract, recovery and other civil disputes.',matters:['Property and land disputes','Contract disputes','Money recovery suits','Injunction and partition matters','Landlord–tenant disputes'],procedure:'A clear chronology and organized documents help identify the questions and remedies in dispute.'},
+  {name:'Family & Matrimonial Disputes',slug:'family-law',icon:'Users',image:'bombaycourt2-optimized.jpg',summary:'Respectful, confidential assistance in matrimonial and family proceedings.',matters:['Mutual consent and contested divorce','Child custody and visitation','Maintenance and alimony','Domestic violence','Settlement and mediation'],procedure:'Family matters are handled with care for privacy, the interests of children and the facts of each case.'},
+  {name:'NDPS Matters',slug:'ndps',icon:'Shield',image:'supreme court.jpeg',summary:'Representation in narcotics matters, including investigation, bail, trial and appeals.',matters:['Regular bail applications','Search and seizure issues','Arrest and investigation','Trial proceedings','Appeals and revisions'],procedure:'Case records, the alleged recovery and applicable procedural requirements are carefully examined.'},
+  {name:'POCSO & Sexual Offences',slug:'pocso-sexual-offences',icon:'ShieldCheck',image:'court.jpeg',summary:'Confidential representation in sensitive criminal proceedings.',matters:['POCSO cases','Sexual offence cases','Bail applications, where maintainable','Investigation and trial','Appeals and revisions'],procedure:'Sensitive matters receive careful, respectful handling and close review of allegations and case records.'},
+  {name:'Consumer & Labour Law',slug:'consumer-labour',icon:'Building2',image:'bombaycourt-optimized.jpg',summary:'Assistance with consumer grievances and employment-related disputes.',matters:['Consumer complaints','Deficiency in services and defective products','Salary and wage recovery','Wrongful termination','Gratuity and compensation claims'],procedure:'Transaction, employment and communication records help clarify the dispute and available process.'},
+  {name:'Cyber Crime Matters',slug:'cyber-crime',icon:'Landmark',image:'supremecourt.jpeg',summary:'Guidance and representation for online fraud and other digital offences.',matters:['Online financial fraud','Identity theft and cyber cheating','Social media related offences','Cyber complaints and FIRs','Bail and criminal defence'],procedure:'Digital records and investigation materials are reviewed alongside the case chronology.'},
 ]
-
-const descriptions = [
-  ['Private disputes concerning rights, obligations and remedies.', ['Contract disputes', 'Injunctions', 'Recovery and enforcement'], 'Organize the chronology, identify the relief in question and distinguish agreed facts from contested evidence.'],
-  ['Criminal proceedings and the procedural issues that arise at different stages.', ['Bail and interim applications', 'Trial procedure', 'Appeals and revisions'], 'Identify the stage of proceedings and review the relevant orders and records before assessing procedural options.'],
-  ['Public law questions involving state action and constitutional protections.', ['Writ proceedings', 'Administrative decisions', 'Fundamental rights'], 'Identify the decision under review, the authority responsible and the public law issue raised by the record.'],
-  ['Business relationships, contractual obligations and commercial disputes.', ['Commercial contracts', 'Business disputes', 'Corporate advisory'], 'Review contractual clauses, correspondence and the parties’ course of dealing to define the disagreement.'],
-  ['Family disputes and the documents and procedures they involve.', ['Matrimonial proceedings', 'Maintenance and support', 'Parenting arrangements'], 'Identify the matters in dispute and organize relevant records with careful attention to privacy.'],
-  ['Questions of ownership, possession and interests in land or buildings.', ['Title and ownership', 'Possession disputes', 'Lease and sale agreements'], 'Compare the chain of documents with the parties’ accounts and note any gaps requiring verification.'],
-  ['Consumer disputes concerning goods, services and related records.', ['Service deficiencies', 'Product issues', 'Purchase documentation'], 'Collect proof of the transaction, communications and records of attempts to resolve the complaint.'],
-  ['Private dispute resolution and contractual mechanisms for resolving differences.', ['Arbitration clauses', 'Mediation', 'Award-related proceedings'], 'Review the dispute resolution clause and map any procedural steps agreed by the parties.'],
-]
-export const practiceAreas = practiceBase.map((area, index) => {
-  const [summary, matters, procedure] = descriptions[index]
-  return {...area, summary, matters, procedure}
-})

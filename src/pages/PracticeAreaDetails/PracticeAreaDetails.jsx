@@ -1,4 +1,3 @@
-import {imageUrl} from '../../data/imagesData'
 import './PracticeAreaDetails.css'
 import {useParams} from 'react-router-dom'
 import {practiceAreas} from '../../data/practiceAreasData'
@@ -19,7 +18,7 @@ export default function PracticeAreaDetails() {
   ]
   return <><SEO title={area.name} description={area.summary}/><PageBanner crumbs={crumbs} title={area.name} description={area.summary}/>
     <section className="section practice-detail"><div className="container">
-      <img className="detail-cover" src={imageUrl('court')} alt="Illustrative stone court building with a columned entrance" width="780" height="500"/>
+      <img className="detail-cover" src="/Assets/court.jpeg" alt="Advocate Deepak Bhardwaj in court attire" width="786" height="982"/>
       <div className="prose"><h2>Scope of legal practice</h2><p>{area.summary}</p><h2>Common legal matters</h2><ul>{area.matters.map(item => <li key={item}>{item}</li>)}</ul>
         <h2>General legal procedures</h2><p>{area.procedure} Individual proceedings depend on the facts and the forum.</p>
         <h2>Frequently Asked Questions</h2><FAQSection items={questions}/></div>

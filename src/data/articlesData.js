@@ -1,21 +1,17 @@
-import {caseArticles} from './caseArticlesData.js'
-
-export {caseArticles}
-
 export const articleTitles = [
-  "Understanding the Civil Litigation Process in India",
-  "What Happens After Receiving a Legal Notice?",
-  "Important Documents in Property Disputes",
-  "Understanding Fundamental Rights in India",
-  "An Introduction to Arbitration",
-  "General Information About Matrimonial Disputes"
+  "Understanding Criminal Proceedings in India",
+  "What to Review After Receiving a Legal Notice",
+  "Documents in Property Disputes",
+  "Bail Applications: A Procedural Overview",
+  "Understanding Matrimonial Proceedings",
+  "Digital Evidence in Cyber Crime Matters"
 ]
 
 const editorial = [
-  ['Civil Law', 'civil-litigation-process', 'A guide to the documents and stages that shape a civil dispute.', [
-    ['The record at the outset', 'A useful starting point is a dated account of events, supported by copies of the agreements, notices and correspondence that relate to the dispute.'],
-    ['The questions in dispute', 'Pleadings set out competing versions of the dispute. Clear organization helps readers separate facts that are agreed from facts that need evidence.'],
-    ['Understanding procedural stages', 'Hearings can address different questions at different times, including interim requests, evidence and final arguments.']],
+  ['Criminal Law', 'criminal-proceedings', 'A general guide to the stages a criminal matter may pass through.', [
+    ['Complaints and investigation', 'A criminal matter may begin with a complaint or FIR, followed by investigation under the applicable procedure. The precise process depends on the circumstances and governing law.'],
+    ['Court proceedings', 'After investigation, the case may proceed through applications, hearings and trial. The court record and stage of proceedings shape what happens next.'],
+    ['Reviewing the case record', 'A chronology, orders and relevant documents provide context for legal advice about a particular matter.']],
   ],
   ['Legal Procedures', 'receiving-a-legal-notice', 'How to organize the information contained in a legal notice.', [
     ['Identify the sender and request', 'Read the notice for the parties, dates, documents cited and the action requested.'],
@@ -27,26 +23,26 @@ const editorial = [
     ['Possession and payments', 'Correspondence, receipts and records of occupation may provide context for the disagreement.'],
     ['Gaps in the record', 'Compare dates and property descriptions and identify any missing documents or discrepancies.']],
   ],
-  ['Public Law', 'fundamental-rights', 'A general introduction to constitutional protections and public law questions.', [
-    ['Rights and public decisions', 'Constitutional questions can arise when a public decision affects an individual or group.'],
-    ['The decision under review', 'Knowing who made the decision and identifying the written reasons helps frame the issue.'],
-    ['Reading the record', 'The facts and the text of the relevant provisions provide context for understanding the dispute.']],
+  ['Bail', 'bail-applications', 'A procedural overview of regular and anticipatory bail applications.', [
+    ['Identify the stage', 'The procedural position, including whether arrest has occurred and which court is seized of the matter, informs the application.'],
+    ['Review relevant materials', 'The allegations, case papers and prior orders should be reviewed in context before grounds are framed.'],
+    ['Court consideration', 'The court considers the applicable law and circumstances. Outcomes depend on the individual case and cannot be predicted.']],
   ],
-  ['Dispute Resolution', 'introduction-to-arbitration', 'An overview of contractual dispute resolution and arbitral procedure.', [
-    ['The agreement', 'An arbitration clause describes which disputes the parties agreed to submit and may specify procedural arrangements.'],
-    ['Presenting the dispute', 'The parties generally identify their claims and provide records supporting their positions.'],
-    ['The award', 'An arbitral award records the tribunal’s decision. Questions about enforcement or challenge are separate procedural issues.']],
+  ['Matrimonial Law', 'matrimonial-proceedings', 'An introduction to common issues and procedures in matrimonial proceedings.', [
+    ['Identify the issues', 'Family proceedings can involve divorce, maintenance, custody and other questions that may follow different legal routes.'],
+    ['Organize relevant records', 'A private chronology and relevant financial or family documents can help clarify the circumstances.'],
+    ['Consider resolution options', 'Depending on the matter, parties may explore settlement or mediation alongside court proceedings.']],
   ],
-  ['Family Law', 'matrimonial-disputes', 'An introduction to the issues and records that may arise in family proceedings.', [
-    ['Identifying the issues', 'Family matters can involve several separate questions, including financial support and living arrangements.'],
-    ['Organizing documents', 'A dated, private record can help clarify financial and household circumstances.'],
-    ['Privacy and communication', 'Careful handling of records is especially important when they include information about children or other family members.']],
+  ['Cyber Crime', 'digital-evidence-cyber-crime', 'An overview of digital records that may be relevant in a cyber crime matter.', [
+    ['Preserve original records', 'Keep available transaction references, messages, emails and complaint acknowledgements in their original form where possible.'],
+    ['Record key dates', 'Note when the event occurred, when it was discovered and when any bank, platform or authority was contacted.'],
+    ['Seek matter-specific advice', 'Digital evidence and applicable procedure depend on the facts and stage of the case.']],
   ],
 ]
 export const guides = editorial.map(([category, slug, summary, sections], index) => ({
   title: articleTitles[index], category, slug, summary, sections,
-  date: `2025-0${6-index}-12`, minutes: 2, author: 'Demo editorial team',
+  date: '2026-12-05', minutes: 2, author: 'Bhardwaj & Associates',
   image: index % 2 === 0 ? 'library' : 'court',
 }))
 
-export const articles = [...caseArticles, ...guides]
+export const articles = guides

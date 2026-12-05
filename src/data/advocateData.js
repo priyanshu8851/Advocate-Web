@@ -1,28 +1,22 @@
 export const advocate = {
-  "advocate_name": "Deepak Bhardwaj",
-  "designation": "High Court Advocate",
-  "location": "Delhi, India",
-  "contact_number": "9810376864",
-  "international_contact_number": "+919810376864",
-  "email": "contact@example.com",
-  "experience_years": 3,
-  "practice_areas_count": 8,
-  "professional_description": "He has worked on numerous High Court matters and secured favorable outcomes in many cases. His practice draws on a strong understanding of litigation, court procedure and legal research.",
-  "tagline": "Justice. Integrity. Excellence.",
-  "secondary_tagline": "A commitment to law, fairness and professional integrity.",
-  "data_instruction": "Identify sample matters, imagery and contact placeholders as demo content."
+  advocate_name: 'Deepak Bhardwaj',
+  firm_name: 'Bhardwaj & Associates',
+  designation: 'Advocate',
+  location: 'Delhi, India',
+  contact_number: '9810376864',
+  international_contact_number: '+919810376864',
+  email: '',
+  professional_description: 'Bhardwaj & Associates is a Delhi-based litigation practice led by Advocate Deepak Bhardwaj. The firm focuses on criminal law and also handles matrimonial and family disputes, civil litigation, bail matters, writ petitions, special leave petitions and related proceedings. Each matter begins with a careful review of its facts, records and procedural stage.',
+  tagline: 'Clear advice. Careful preparation. Committed representation.',
+  secondary_tagline: 'A Delhi litigation practice led by Advocate Deepak Bhardwaj.',
 }
-export const qualifications = [
-  "Bachelor of Laws - LL.B.",
-  "Master of Laws - LL.M.",
-  "Enrolled Advocate - Demo Enrolment Details"
+
+export const qualifications = []
+export const courts = ['Supreme Court of India', 'Delhi High Court', 'District Courts across Delhi and NCR']
+export const office = {address: 'Delhi, India', hours: ''}
+export const team = [
+  {name:'Deepak Bhardwaj',title:'Advocate · Firm Lead',initials:'DB',bio:'Leads the firm’s litigation practice, with a primary focus on criminal law and representation before courts in Delhi and India.'},
+  {name:'Shakil Sheikh',title:'Advocate',initials:'SS',bio:'An advocate with Bhardwaj & Associates, part of the firm’s collaborative legal team.'},
+  {name:'Shakeel Abbas',title:'Advocate',initials:'SA',bio:'An advocate with Bhardwaj & Associates, part of the firm’s collaborative legal team.'},
+  {name:'Ayush Singh',title:'Advocate',initials:'AS',bio:'An advocate with Bhardwaj & Associates, part of the firm’s collaborative legal team.'},
 ]
-export const courts = [
-  "Delhi High Court",
-  "District Courts of Delhi",
-  "Relevant Tribunals and Judicial Forums"
-]
-export const office = {
-  "address": "Illustrative Chambers, New Delhi, India",
-  "hours": "Monday–Friday, 10:00–17:00 (demo hours)"
-}

@@ -6,8 +6,8 @@ import {advocate} from '../../data/advocateData'
 export default function SEO({title, description}) {
   const {pathname} = useLocation()
   useEffect(() => {
-    const pageTitle = title ? `${title} | ${advocate.advocate_name}` : `${advocate.advocate_name} | Advocate`
-    const pageDescription = description || `Explore legal practice areas and insights from ${advocate.advocate_name}.`
+    const pageTitle = title ? `${title} | ${advocate.firm_name}` : `${advocate.firm_name} | ${advocate.advocate_name}, Advocate`
+    const pageDescription = description || `Explore the legal practice of ${advocate.firm_name}, led by Advocate ${advocate.advocate_name} in Delhi.`
     document.title = pageTitle
     const nodes = []
     function meta(attribute,key,content) {

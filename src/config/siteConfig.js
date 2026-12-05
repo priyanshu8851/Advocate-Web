@@ -1,4 +1,4 @@
-const demoMode = import.meta.env.VITE_DEMO_MODE !== 'false'
+const demoMode = false
 export const config = {
   demoMode,
   showDemoBanner: demoMode,

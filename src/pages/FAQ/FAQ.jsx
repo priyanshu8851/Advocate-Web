@@ -1,7 +1,6 @@
 import './FAQ.css'
 import {useState} from 'react'
 import {faqs,faqCategories} from '../../data/faqData'
-import {config} from '../../config/siteConfig'
 import {matches} from '../../utils/validators'
 import ReadingGuide from '../../components/ReadingGuide/ReadingGuide'
 import SEO from '../../components/SEO/SEO'
@@ -21,8 +20,7 @@ const guide = [
 export default function FAQ() {
   const [query,setQuery] = useState('')
   const [category,setCategory] = useState('')
-  const visible = faqs.filter(item => (config.demoMode || !item.demoOnly)
-    && (!category || item.category === category) && matches(query,item.question,item.answer,item.category))
+  const visible = faqs.filter(item => (!category || item.category === category) && matches(query,item.question,item.answer,item.category))
   return <><SEO title="Frequently Asked Questions" description={description}/><PageBanner title="Frequently Asked Questions" description={description}/>
     <section className="section faq-page"><div className="container">
       <div className="filter-row"><SearchBar label="Search questions" value={query} onChange={setQuery}/><FilterBar filters={filters} values={{category}} onChange={(_,value) => setCategory(value)}/></div>

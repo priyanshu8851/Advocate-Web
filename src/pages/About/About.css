@@ -1,11 +1,32 @@
-.about-page { align-items: center; }
-.about-page figure img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.25;
-  object-fit: cover;
-  object-position: center 35%;
-  border-radius: 24px;
-}
-.about-page figcaption { margin-top: .45rem; }
-.about-page__copy { max-width: 55ch; }
+.about-story{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 55%,#253c57 0%,#182d46 35%,#101f35 77%)}
+.about-story::after{position:absolute;right:-9rem;bottom:-22rem;width:42rem;height:42rem;border:1px solid #c6a36335;border-radius:50%;content:'';pointer-events:none}
+.about-page{position:relative;z-index:1;align-items:center}
+.about-page figure{position:relative;z-index:0;margin:0;padding:0 1rem 1rem 0}
+.about-page figure::after{position:absolute;z-index:-1;right:0;bottom:0;width:78%;height:78%;border:1px solid #d7bc825e;content:''}
+.about-page figure img{width:100%;height:min(66vw,650px);min-height:420px;aspect-ratio:.69;object-fit:cover;object-position:78% 64%;border-radius:2px;box-shadow:0 22px 55px #07101d4d}
+.about-page figcaption{margin-top:.55rem;color:#d6deea}
+.about-page__copy{max-width:58ch;padding-block:1.5rem}
+.about-page__copy .eyebrow{color:#e1c488}
+.about-page__copy h2{margin:.5rem 0 1rem;color:#fff;font-size:clamp(2.8rem,5.4vw,5.2rem);line-height:.94}
+.about-page__copy .metadata{color:#d4dce7}
+.about-page__copy p:not(.eyebrow){color:#d4dce7;line-height:1.8}
+.about-page__copy .button{margin-top:.55rem}
+.about-courts-section{background:#f2eee5}
+.about-courts-section h2{max-width:13ch;margin:.6rem 0 2.2rem;font-size:clamp(2.7rem,5.2vw,4.8rem)}
+.about-courts{margin-top:0;gap:1rem}
+.about-court-card{position:relative;display:flex;min-height:250px;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;padding:1.6rem;border:1px solid #e0d8c8;background:linear-gradient(145deg,#fffdf9,#f7f3eb);transition:border-color .25s,box-shadow .25s}
+.about-court-card::after{position:absolute;top:-3.4rem;right:-2.6rem;width:11rem;height:11rem;border:1px solid #c19a5b3d;border-radius:50%;content:'';transition:transform .45s}
+.about-court-card:hover{border-color:#c19a5b;box-shadow:0 16px 35px #10233b12}
+.about-court-card:hover::after{transform:scale(1.18)}
+.about-court-card>span{position:absolute;top:1.4rem;left:1.6rem;color:#a5834b;font-size:.73rem;letter-spacing:.12em}
+.about-court-card>svg{margin-bottom:1rem;color:#a78347}
+.about-court-card h3{position:relative;z-index:1;max-width:14ch;margin:0;font-size:1.75rem}
+.about-court-card p{margin:.45rem 0 0;color:#737b86;font-size:.85rem}
+.about-team-promo{overflow:hidden;background:#fff}
+.about-team-promo__layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about-team-promo__layout h2{max-width:10ch;margin:.5rem 0 1rem;font-size:clamp(2.8rem,5.2vw,4.9rem);line-height:.95}
+.about-team-promo__layout p:not(.eyebrow){max-width:48ch;line-height:1.8}
+.about-team-promo__layout img{width:100%;height:clamp(360px,42vw,560px);object-fit:cover;object-position:center 27%;box-shadow:18px 18px 0 #e7decd;transition:transform .7s cubic-bezier(.2,.7,.25,1)}
+.about-team-promo__layout img:hover{transform:scale(1.015)}
+@media(max-width:760px){.about-page{grid-template-columns:1fr}.about-page figure img{height:480px;min-height:0;object-position:76% 64%}.about-page__copy{padding:1.5rem 0 0}.about-court-card{min-height:210px}.about-team-promo__layout{grid-template-columns:1fr}.about-team-promo__layout img{height:360px;box-shadow:9px 9px 0 #e7decd}}
+@media(prefers-reduced-motion:reduce){.about-court-card,.about-court-card::after,.about-team-promo__layout img{transition:none}}

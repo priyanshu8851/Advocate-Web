@@ -12,8 +12,8 @@ export const navigation = [
     "route": "/practice-areas"
   },
   {
-    "label": "Legal Experience",
-    "route": "/legal-experience"
+    "label": "Our Team",
+    "route": "/our-team"
   },
   {
     "label": "Legal Insights",

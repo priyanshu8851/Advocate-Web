@@ -10,7 +10,7 @@ const primaryNavigation = navigation.filter(item => item.route !== '/contact')
 export function Logo({onClick}) {
   return <Link to="/" className="brand" onClick={onClick} aria-label={`${advocate.advocate_name} home`}>
     <span className="brand__mark"><Scale size={25} aria-hidden="true"/></span>
-    <span className="brand__name">{advocate.advocate_name}<small>Advocate</small></span>
+    <span className="brand__name">{advocate.firm_name}<small>Advocates & Solicitors</small></span>
   </Link>
 }
 export default function Header() {

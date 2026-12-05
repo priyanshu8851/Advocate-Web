@@ -1,6 +1,9 @@
-const assets = import.meta.glob('../assets/images/*.webp', {
-  eager: true, query: '?url', import: 'default',
-})
 export function imageUrl(name) {
-  return assets[`../assets/images/${name}.webp`]
+  const supplied = {
+    library: '/Assets/supreme%20court.jpeg',
+    court: '/Assets/court.jpeg',
+    'supreme-court': '/Assets/supremecourt.jpeg',
+    advocate: '/Assets/courtuniform.jpeg',
+  }
+  return supplied[name] || supplied.court
 }

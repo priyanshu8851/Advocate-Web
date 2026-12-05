@@ -1,17 +1,11 @@
-export const faqCategories = [
-  "General Information",
-  "Legal Procedures",
-  "Documentation",
-  "Office and Contact"
-]
+export const faqCategories = ['General Information','Legal Procedures','Documentation','Office and Contact']
 
 export const faqs = [
-  {category: faqCategories[0], question: 'Is the information on this website legal advice?', answer: 'The pages provide general educational information. A qualified advocate can assess how the facts and law apply to a specific situation.'},
-  {category: faqCategories[0], demoOnly: true, question: 'Are the qualifications and representative matters verified?', answer: 'The qualifications, career figures, portraits, and representative matters are illustrative material for this demonstration.'},
-  {category: faqCategories[1], question: 'Why does the sequence of events matter?', answer: 'A dated chronology can help identify relevant correspondence, decisions and documents.'},
-  {category: faqCategories[1], demoOnly: true, question: 'What does an illustrative matter describe?', answer: 'Each example highlights a type of issue and the records that might help someone understand it.'},
-  {category: faqCategories[2], question: 'What documents might be useful for an initial discussion?', answer: 'A chronology and copies of relevant agreements, notices, orders and correspondence can provide context. Keep sensitive originals private.'},
-  {category: faqCategories[2], demoOnly: true, question: 'Can I upload documents through the enquiry form?', answer: 'The enquiry form contains general text fields only. Please keep case documents and sensitive information private.'},
-  {category: faqCategories[3], demoOnly: true, question: 'Will a demo enquiry reach the chambers?', answer: 'The form simulates a successful submission in your browser. It sends no message and stores no enquiry data.'},
-  {category: faqCategories[3], demoOnly: true, question: 'Where is the office located?', answer: 'The contact page shows Delhi, India and an illustrative office location. A verified street address has yet to be supplied.'},
+  {category:faqCategories[0],question:'What kinds of matters does the firm handle?',answer:'The firm focuses on criminal law and also handles bail matters, civil litigation, family and matrimonial disputes, NDPS, POCSO and sexual offence matters, consumer and labour disputes, cyber crime, writ petitions and special leave petitions.'},
+  {category:faqCategories[0],question:'Where does the firm appear?',answer:'The firm represents clients before the Supreme Court of India, the Delhi High Court and District Courts across Delhi and NCR.'},
+  {category:faqCategories[0],question:'Does this website provide legal advice?',answer:'No. The information here is general. Advice about a particular matter requires review of its facts, documents and applicable law.'},
+  {category:faqCategories[1],question:'What should I share for an initial discussion?',answer:'A short chronology, the stage of the matter and copies of relevant notices or orders can help explain the issue. Keep originals and sensitive documents private until the office confirms a suitable way to share them.'},
+  {category:faqCategories[1],question:'Can the firm assist before a criminal case reaches trial?',answer:'The firm’s criminal practice covers assistance at different stages, including complaints, FIR and investigation matters, bail applications, trial, appeals and revisions.'},
+  {category:faqCategories[2],question:'What documents should I keep together?',answer:'Keep relevant orders, notices, agreements, correspondence and a dated chronology in one place. The documents needed depend on the matter.'},
+  {category:faqCategories[3],question:'Does the enquiry form send a message to the firm?',answer:'The current form is a front-end demonstration. It validates entries in your browser but does not transmit or store submissions. Please use the firm’s verified contact channel once it is added.'},
 ]
