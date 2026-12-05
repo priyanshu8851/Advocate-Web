@@ -18,7 +18,7 @@ The development server prints the local preview URL. Run `npm run build` to crea
 
 - Home, About, Practice Areas, Legal Experience, Legal Insights, FAQs, Contact, three policy pages, and a branded 404.
 - Eight practice areas, nine fictional matters, and six articles have detail URLs. The matter directory filters by practice area, court and year. Insights supports search, categories and pagination. FAQs supports search and categories.
-- Contact includes telephone and email links, office details and a map placeholder. The enquiry form validates input and sends it directly through a Netlify Function and Resend. The site does not store enquiry content.
+- Contact includes telephone and email links, office details and a map placeholder. The enquiry form validates input and sends directly through a Netlify Function and Resend, with a FormSubmit AJAX fallback. The site does not store enquiry content.
 - The first-visit legal notice uses a native dialog. Acceptance lasts for the current tab session. Declining keeps the content inaccessible behind the notice.
 - React Router handles routes. Framer Motion drives lightweight transitions, Lucide supplies icons, React Hook Form validates enquiries, React Hot Toast delivers feedback, and Swiper presents the home-page article preview.
 
@@ -47,7 +47,7 @@ Update `advocateData.js` to change the chambers’ contact details. Replace demo
 | `RESEND_API_KEY` | Server-only Resend API key used by the Netlify Function. Set in Netlify site environment variables. |
 | `CONTACT_FROM_EMAIL` | Sender address verified with Resend, for example `Website enquiries <website@your-domain.com>`. Set in Netlify site environment variables. |
 
-Vite bundles `VITE_` values into client-side code. Keep `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side Netlify variables; never add secrets with the `VITE_` prefix. Direct delivery requires a Resend account, a verified sender domain and those two variables configured in Netlify.
+Vite bundles `VITE_` values into client-side code. Keep `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as server-side Netlify variables; never add secrets with the `VITE_` prefix. Primary delivery requires a Resend account, a verified sender domain and those two variables configured in Netlify. If primary delivery is unavailable, the form falls back to FormSubmit AJAX; activate the recipient address from its verification email before relying on fallback delivery.
 
 ## Netlify
 

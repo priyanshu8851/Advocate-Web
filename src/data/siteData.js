@@ -73,14 +73,14 @@ export const form = {
     "Consent checkbox validation"
   ],
   "features": [
-    "Send the enquiry to the firm through a secure server-side email provider",
+    "Send the enquiry to the firm through the configured email provider, with an AJAX fallback",
     "Prevent duplicate submission",
     "Accessible form labels",
     "Success and error notifications",
     "Responsive input layout"
   ],
   "submission": {
-    "method": "Netlify serverless function sends email through Resend",
+    "method": "Netlify Function with Resend, with FormSubmit AJAX fallback",
     "store_personal_data": false,
     "requires_server_email_configuration": true,
     "clear_form_after_success": true

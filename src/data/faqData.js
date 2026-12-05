@@ -7,5 +7,5 @@ export const faqs = [
   {category:faqCategories[1],question:'What should I share for an initial discussion?',answer:'A short chronology, the stage of the matter and copies of relevant notices or orders can help explain the issue. Keep originals and sensitive documents private until the office confirms a suitable way to share them.'},
   {category:faqCategories[1],question:'Can the firm assist before a criminal case reaches trial?',answer:'The firm’s criminal practice covers assistance at different stages, including complaints, FIR and investigation matters, bail applications, trial, appeals and revisions.'},
   {category:faqCategories[2],question:'What documents should I keep together?',answer:'Keep relevant orders, notices, agreements, correspondence and a dated chronology in one place. The documents needed depend on the matter.'},
-  {category:faqCategories[3],question:'How does the enquiry form reach the firm?',answer:'After validation, the enquiry is sent directly to Deepakbhardwaj0931@gmail.com. The form displays a confirmation when the email service accepts it.'},
+  {category:faqCategories[3],question:'How does the enquiry form reach the firm?',answer:'After validation, the form sends the enquiry directly to Deepakbhardwaj0931@gmail.com without opening an email app. Email delivery is handled by the website’s configured email provider.'},
 ]

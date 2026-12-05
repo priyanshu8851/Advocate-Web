@@ -30,6 +30,7 @@ test('enquiry form sends directly through the server email function',async()=>{
   const service=await source('src/services/enquiryService.js')
   assert.match(form,/await submitEnquiry\(values\)/)
   assert.match(service,/\.netlify\/functions\/send-enquiry/)
+  assert.match(service,/formsubmit\.co\/ajax/)
 
   const {handler}=await import('../netlify/functions/send-enquiry.mjs')
   const previousKey=process.env.RESEND_API_KEY
@@ -48,6 +49,19 @@ test('enquiry form sends directly through the server email function',async()=>{
     assert.match(sent.html,/New website enquiry/)
     assert.match(sent.html,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
     assert.doesNotMatch(sent.html,/<script>alert\(1\)<\/script>/)
+
+    const {submitEnquiry}=await import('../src/services/enquiryService.js')
+    const calls=[]
+    globalThis.fetch=async(url,options)=>{
+      calls.push({url,options})
+      return calls.length===1
+        ? {ok:false,status:503,json:async()=>({error:'unavailable'})}
+        : {ok:true,status:200,json:async()=>({success:'true'})}
+    }
+    const fallback=await submitEnquiry({fullName:'Test Client',email:'client@example.com',phone:'9810376864',practiceArea:'Criminal Law',subject:'Consultation',message:'Please contact me.',consent:true})
+    assert.equal(fallback.success,'true')
+    assert.match(calls[1].url,/formsubmit\.co\/ajax\/Deepakbhardwaj0931@gmail\.com/)
+    assert.equal(JSON.parse(calls[1].options.body)._template,'table')
   } finally {
     if(previousKey===undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY=previousKey
     if(previousFrom===undefined) delete process.env.CONTACT_FROM_EMAIL; else process.env.CONTACT_FROM_EMAIL=previousFrom
